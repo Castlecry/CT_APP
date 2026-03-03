@@ -1,0 +1,59 @@
+<template>
+	<view class="page">
+		<view class="header">
+			<text class="title">首页</text>
+		</view>
+		
+		<view class="content">
+			<text class="welcome">欢迎使用 CT-EUS</text>
+			<text class="desc">点击底部导航切换页面</text>
+		</view>
+	</view>
+</template>
+
+<script setup lang="uts">
+</script>
+
+<style>
+.page {
+	width: 100%;
+	height: 100vh;
+	display: flex;
+	flex-direction: column;
+	background-color: #0a0a0a;
+}
+
+.header {
+	height: 60px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background-color: #1a1a2e;
+}
+
+.title {
+	font-size: 20px;
+	font-weight: bold;
+	color: #ffffff;
+}
+
+.content {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+}
+
+.welcome {
+	font-size: 24px;
+	font-weight: bold;
+	color: #ffffff;
+	margin-bottom: 20px;
+}
+
+.desc {
+	font-size: 16px;
+	color: #888888;
+}
+</style>

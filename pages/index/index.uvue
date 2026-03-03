@@ -1,0 +1,84 @@
+<template>
+	<view class="page">
+		<view class="header">
+			<text class="title">3D 模型查看器</text>
+		</view>
+		
+		<view class="viewer-container">
+			<model-viewer 
+				:model-path="modelPath" 
+				:canvas-id="canvasId"
+				@model-loaded="onModelLoaded"
+				@model-error="onModelError"
+			></model-viewer>
+		</view>
+		
+		<view class="info-panel">
+			<text class="info-text">{{ infoText }}</text>
+		</view>
+	</view>
+</template>
+
+<script setup lang="ts">
+import ModelViewer from '@/components/model-viewer/model-viewer.vue'
+
+const modelPath = ref('/static/models/model.glb')
+const canvasId = ref('webgl-canvas')
+const infoText = ref('请将 model.glb 文件放置在 /static/models/ 目录下')
+
+const onModelLoaded = () => {
+	infoText.value = '模型加载成功！您可以拖动旋转、缩放模型'
+}
+
+const onModelError = (error: any) => {
+	infoText.value = '模型加载失败，请检查文件路径是否正确'
+	console.error('模型加载错误:', error)
+}
+</script>
+
+<style>
+.page {
+	width: 100%;
+	height: 100vh;
+	display: flex;
+	flex-direction: column;
+	background-color: #0a0a0a;
+}
+
+.header {
+	height: 60px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background-color: #1a1a2e;
+	border-bottom: 1px solid #2a2a4e;
+}
+
+.title {
+	font-size: 20px;
+	font-weight: bold;
+	color: #ffffff;
+}
+
+.viewer-container {
+	flex: 1;
+	width: 100%;
+	position: relative;
+}
+
+.info-panel {
+	height: 50px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background-color: #1a1a2e;
+	border-top: 1px solid #2a2a4e;
+	padding: 0 20px;
+}
+
+.info-text {
+	font-size: 14px;
+	color: #a0a0c0;
+	text-align: center;
+}
+</style>

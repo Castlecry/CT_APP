@@ -1,0 +1,13 @@
+{
+  "name": "ct-eus-app",
+  "version": "1.0.0",
+  "description": "CT-EUS APP with Three.js 3D Model Viewer",
+  "scripts": {
+    "dev": "uni",
+    "build": "uni build"
+  },
+  "dependencies": {
+    "three": "^0.160.0"
+  },
+  "devDependencies": {}
+}
